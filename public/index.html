@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sortejos · HackEPS</title>
+    <link rel="canonical" href="https://sorteig.hackeps.dev/" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="Sortejos HackEPS"
+        ><img src="/assets/logonaranja.webp" alt="HackEPS" /></a
+      ><a href="https://hackeps.dev">Web de HackEPS ↗</a>
+    </header>
+    <main>
+      <section id="catalogue">
+        <h1>Sortejos</h1>
+        <p>Tria un sorteig i apunta-t’hi.</p>
+        <div id="cards" class="cards"></div>
+      </section>
+      <section id="detail" hidden>
+        <a href="/">← Tots els sortejos</a>
+        <h1 id="title"></h1>
+        <form id="entry" hidden>
+          <label
+            >Nom complet<input
+              name="name"
+              autocomplete="name"
+              minlength="2"
+              maxlength="150"
+              required
+          /></label>
+          <label
+            >Correu electrònic<input
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+          /></label>
+          <label
+            >Telèfon<input
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              pattern="\+?[0-9 ]{9,24}"
+              required
+          /></label>
+          <div class="pair">
+            <label
+              >Codi postal<input
+                name="postal_code"
+                autocomplete="postal-code"
+                inputmode="numeric"
+                pattern="[0-9]{5}"
+                maxlength="5"
+                required
+            /></label>
+            <label
+              >Ciutat<select name="city" required>
+                <option value="">Tria la ciutat</option>
+                <option>Lleida</option>
+                <option>Valls</option>
+              </select></label
+            >
+          </div>
+          <p>
+            Farem servir aquestes dades per gestionar la participació i
+            contactar amb les persones guanyadores.
+          </p>
+          <button>Participa en el sorteig</button>
+        </form>
+      </section>
+      <p role="status" id="status">Carregant els sortejos…</p>
+      <button id="retry" hidden>Torna-ho a provar</button>
+    </main>
+  </body>
+</html>

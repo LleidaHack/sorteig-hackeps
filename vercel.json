@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/raffles",
+      "destination": "https://backend.main.lleidahack.dev/v1/raffles"
+    },
+    {
+      "source": "/api/raffles/:id(\\d+)/entries",
+      "destination": "https://backend.main.lleidahack.dev/v1/raffles/:id/entries"
+    }
+  ]
+}
