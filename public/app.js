@@ -46,6 +46,11 @@ async function load() {
     }
     const raffle = raffles.find((item) => String(item.id) === raffleId);
     byId("title").textContent = raffle?.name ?? "Sorteig inexistent";
+    const city = form.elements.namedItem("city");
+    const needsCity = raffle?.theme !== "coffee";
+    city.disabled = !needsCity;
+    city.required = needsCity;
+    city.closest("label").hidden = !needsCity;
     form.hidden = !raffle || Boolean(raffle.drawn_at);
     if (raffle?.drawn_at) status.textContent = "Aquest sorteig ja s’ha tancat.";
   } catch {
