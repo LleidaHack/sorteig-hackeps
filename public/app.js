@@ -51,6 +51,11 @@ async function load() {
     city.disabled = !needsCity;
     city.required = needsCity;
     city.closest("label").hidden = !needsCity;
+    const terms = form.elements.namedItem("accepted_terms");
+    const hasTerms = raffle?.theme === "cinema";
+    byId("raffle-terms").hidden = !hasTerms;
+    terms.disabled = !hasTerms;
+    terms.required = hasTerms;
     form.hidden = !raffle || Boolean(raffle.drawn_at);
     if (raffle?.drawn_at) status.textContent = "Aquest sorteig ja s’ha tancat.";
   } catch {
@@ -65,12 +70,15 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   status.textContent = "Enviant la participació…";
   try {
+    const data = Object.fromEntries(new FormData(form));
+    if ("accepted_terms" in data)
+      data.accepted_terms = form.elements.namedItem("accepted_terms").checked;
     const response = await fetch(
       "/api/raffles/" + encodeURIComponent(raffleId) + "/entries",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(data),
       },
     );
     if (response.status === 409) {
