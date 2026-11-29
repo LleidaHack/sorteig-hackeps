@@ -56,6 +56,10 @@ async function load() {
     byId("raffle-terms").hidden = !hasTerms;
     terms.disabled = !hasTerms;
     terms.required = hasTerms;
+    if (hasTerms && raffle.terms_version === "jca-hackeps-2026-v2") {
+      byId("raffle-terms").querySelector("a").href = "/bases/jca-hackeps-2026-v2.pdf";
+      terms.dataset.version = raffle.terms_version;
+    }
     form.hidden = !raffle || Boolean(raffle.drawn_at);
     if (raffle?.drawn_at) status.textContent = "Aquest sorteig ja s’ha tancat.";
   } catch {
@@ -71,8 +75,11 @@ form.addEventListener("submit", async (event) => {
   status.textContent = "Enviant la participació…";
   try {
     const data = Object.fromEntries(new FormData(form));
-    if ("accepted_terms" in data)
-      data.accepted_terms = form.elements.namedItem("accepted_terms").checked;
+    if ("accepted_terms" in data) {
+      const checkbox = form.elements.namedItem("accepted_terms");
+      data.accepted_terms = checkbox.checked;
+      if (checkbox.dataset.version) data.terms_version = checkbox.dataset.version;
+    }
     const response = await fetch(
       "/api/raffles/" + encodeURIComponent(raffleId) + "/entries",
       {
